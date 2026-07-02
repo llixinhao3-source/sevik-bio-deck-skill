@@ -45,6 +45,17 @@
  z-index: 1;
  }
 
+ /* 第5页：左上角有水印，放大+右移裁掉 */
+ /* 第5页：水印 */
+ .section-infra .bg-video {
+ transform: translate(-40%, -50%) scale(1.25);
+ }
+
+ /* 第6页（工作经历）：左上角水印 */
+ .section-exp .bg-video {
+ transform: translate(-35%, -50%) scale(1.35);
+ }
+
  /* ===== 遮罩层 ===== */
  .overlay {
  position: absolute;
@@ -374,7 +385,7 @@
  </section>
 
  <!-- ====== Section 5: 自动化 & 基础设施 ====== -->
- <section class="section" id="infra">
+ <section class="section section-infra" id="infra">
  <video class="bg-video" autoplay muted loop playsinline poster="video/5.jpg">
  <source src="video/5.mp4" type="video/mp4">
  </video>
@@ -417,7 +428,7 @@
  </section>
 
  <!-- ====== Section 6: 工作经验 ====== -->
- <section class="section" id="experience">
+ <section class="section section-exp" id="experience">
  <video class="bg-video" autoplay muted loop playsinline poster="video/6.jpg">
  <source src="video/6.mp4" type="video/mp4">
  </video>

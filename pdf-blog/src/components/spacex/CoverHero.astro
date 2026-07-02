@@ -1,0 +1,42 @@
+---
+// CoverHero — 全屏 Hero，SpaceX 风格
+// props:
+//   title: string         — 页面标题（大写轻量）
+//   subtitle?: string     — 一句话描述（灰色小字）
+//   bgImage?: string      — 背景图路径
+//   wordmark?: string     — 居中淡出 wordmark（可选）
+//   showScrim?: boolean   — 默认 true
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+  bgImage?: string;
+  wordmark?: string;
+  showScrim?: boolean;
+}
+
+const { title, subtitle, bgImage, wordmark, showScrim = true } = Astro.props;
+---
+
+<section class="slide" style="height:100vh;">
+  {bgImage && <img class="bg" src={bgImage} alt="" />}
+  {showScrim && <>
+    <div class="scrim scrim--vignette"></div>
+    <div class="scrim scrim--b"></div>
+  </>}
+  
+  {wordmark && <div class="cover-mark"><div class="word">{wordmark}</div></div>}
+  
+  <div class="pad" style="justify-content:flex-end; padding-bottom:120px;">
+    <div class="headline headline--sentence" style="font-size:58px;">
+      {title}
+    </div>
+    {subtitle && <div class="body mt-s" style="color:var(--gray-dim);">
+      {subtitle}
+    </div>}
+  </div>
+  
+  <div class="footer" style="opacity:0.5;">
+    <span class="pageno" style="font-size:10px;">SCROLL ↓</span>
+  </div>
+</section>

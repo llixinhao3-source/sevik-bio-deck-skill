@@ -1,0 +1,22 @@
+---
+// SplitSection — 左文字右图片 Split 布局
+export interface Props {
+  headline: string;
+  paragraphs: string[];
+  bgImage: string;
+  maxWidth?: string;
+}
+
+const { headline, paragraphs, bgImage, maxWidth = "48%" } = Astro.props;
+---
+
+<section class="slide">
+  <img class="bg bg--right" src={bgImage} alt="" />
+  <div class="scrim scrim--l"></div>
+  <div class="pad" style={`max-width:${maxWidth};`}>
+    <div class="headline">{headline}</div>
+    {paragraphs.map((p) => (
+      <p class="body mt-l">{p}</p>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+// StatBlock — 统计数据块，带大数字 + 标签 + 分隔线
+// props:
+//   headline: string            — 区域标题
+//   stats: { num: string; label: string }[]   — 数字数组
+
+export interface StatItem { num: string; label: string; }
+export interface Props {
+  headline: string;
+  stats: StatItem[];
+  bgImage?: string;
+}
+
+const { headline, stats, bgImage } = Astro.props;
+---
+
+<section class="slide">
+  {bgImage && <img class="bg bg--right" src={bgImage} alt="" />}
+  <div class="scrim scrim--l"></div>
+  <div class="pad" style="max-width:46%;">
+    <div class="headline">{headline}</div>
+    {stats.map((s) => (
+      <div class="mt-l">
+        <div class="stat__num">{s.num}</div>
+        <div class="stat__label">{s.label}</div>
+        <div class="stat__rule"></div>
+      </div>
+    ))}
+  </div>
+</section>

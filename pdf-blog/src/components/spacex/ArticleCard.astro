@@ -1,0 +1,33 @@
+---
+// ArticleCard — SpaceX 风格文章卡片列表
+// props:
+//   articles: { title: string; date: string; excerpt?: string; slug: string }[]
+
+export interface Article {
+  title: string;
+  date: string;
+  excerpt?: string;
+  slug: string;
+}
+export interface Props {
+  articles: Article[];
+  headline?: string;
+}
+
+const { articles, headline } = Astro.props;
+---
+
+<section class="slide" style="min-height:auto; padding:120px 0 80px;">
+  <div class="pad">
+    {headline && <div class="headline">{headline}</div>}
+    <div class="mt-l" style="max-width:720px;">
+      {articles.map((a) => (
+        <a class="article-card" href={`/posts/${a.slug}`}>
+          <div class="article-card__date">{a.date}</div>
+          <div class="article-card__title">{a.title}</div>
+          {a.excerpt && <div class="article-card__excerpt">{a.excerpt}</div>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,135 @@
+---
+title: 'OpenClaw — Building AI Agents on Your Terms'
+date: '2026-07-01'
+tags: ['openclaw', 'ai', 'devops']
+coverImage: '/images/spacex-openclaw-hero.jpg'
+excerpt: 'An open-source agent runtime that runs on your infrastructure. One binary, no cloud lock-in.'
+videoPrompt: 'seedance-prompts/openclaw-agent.md'
+---
+
+import CoverHero from '../../components/spacex/CoverHero.astro';
+import StatBlock from '../../components/spacex/StatBlock.astro';
+import SplitSection from '../../components/spacex/SplitSection.astro';
+import CardMatrix from '../../components/spacex/CardMatrix.astro';
+
+<CoverHero
+  title="AI Agent Platform"
+  subtitle="July 2026"
+  wordmark="OPENCLAW"
+  bgImage="/images/spacex-openclaw-hero.jpg"
+/>
+
+---
+
+## THE PLATFORM
+
+OpenClaw runs AI agents on your infrastructure. One command, one runtime — your data stays yours.
+
+It is an open-source agent runtime that you deploy on your own machine. Agents connect to chat surfaces (Telegram, Feishu, Discord, Signal, webchat), execute scheduled workflows, and orchestrate sub-agents — all through a single binary.
+
+The architecture is skill-driven. Each agent loads a set of skills — modular capabilities that define what the agent can do. Skills are version-controlled, swappable, and shareable via ClawHub.
+
+<SplitSection
+  headline="WHAT IS OPENCLAW"
+  paragraphs={[
+    "An open-source agent runtime. Deploy, manage, and orchestrate AI agents across any surface — terminal, chat, web, API.",
+    "Self-hosted, extensible, skill-driven. One binary, no cloud lock-in."
+  ]}
+  bgImage="/images/spacex-openclaw-split.jpg"
+/>
+
+## BY THE NUMBERS
+
+<StatBlock
+  headline="BY THE NUMBERS"
+  stats={[
+    { num: "75+", label: "Built-in skills ready to use" },
+    { num: "10+", label: "Supported AI providers" },
+    { num: "100%", label: "Open source — MIT license" }
+  ]}
+  bgImage="/images/spacex-openclaw-stats.jpg"
+/>
+
+## SKILL ECOSYSTEM
+
+The skill system is what makes OpenClaw extensible. Skills are self-contained modules with a manifest, a SKILL.md that describes how the skill works, tool definitions, and bundled assets. Anyone can write a skill and publish it.
+
+<CardMatrix
+  eyebrow="CAPABILITIES"
+  headline="SKILL ECOSYSTEM"
+  cards={[
+    {
+      name: "E-Commerce",
+      specs: [
+        { k: "Amazon", v: "Blue ocean product research" },
+        { k: "Copywriting", v: "Multi-platform listing generator" },
+        { k: "Image Gen", v: "Product photography pipeline" }
+      ]
+    },
+    {
+      name: "Finance",
+      specs: [
+        { k: "Daily Brief", v: "Global news + A-share analysis" },
+        { k: "Portfolio", v: "Investment memo generation" }
+      ]
+    },
+    {
+      name: "Content",
+      specs: [
+        { k: "Presentations", v: "SpaceX-style deck rendering" },
+        { k: "Diary", v: "Auto journal to GitHub" }
+      ]
+    },
+    {
+      name: "DevOps",
+      specs: [
+        { k: "Monitoring", v: "Health check & diagnostics" },
+        { k: "Cron", v: "Scheduled agent workflows" }
+      ]
+    }
+  ]}
+  bgImage="/images/spacex-openclaw-skills.jpg"
+/>
+
+## SPECIFICATIONS
+
+| Label | Value |
+|-------|-------|
+| Runtime | Node.js — single binary, zero dependencies |
+| Deployment | Self-hosted on any Linux / macOS machine |
+| License | MIT — fully open source |
+| Channels | Telegram, Discord, Feishu, Signal, Webchat, CLI |
+| Memory | Semantic search over knowledge base + sessions |
+
+## THE WORKFLOW
+
+**01** Define agents and assign skills
+
+**02** Connect channels — chat, web, API
+
+**03** Deploy with a single shell command
+
+**04** Agents execute autonomously on schedule
+
+## WHY IT WORKS
+
+- Your data never leaves your infrastructure
+- Skills are pluggable — compose, share, remix
+- Model-agnostic — DeepSeek, OpenAI, Anthropic, MiniMax
+- Auto-scaling agent teams via subagent orchestration
+
+---
+
+## Seedance Video Prompts
+
+This post comes with 5 Seedance video prompts. See `seedance-prompts/openclaw-agent.md` for the full set:
+
+| Video | Scene | Duration | Description |
+|-------|-------|----------|-------------|
+| 1 | Cover Hero | 10s | Server rack push-in, cyberpunk aesthetic |
+| 2 | Stat Reveal | 6s | "75" floating in black void |
+| 3 | Scene Showcase | 8s | Product box in dark studio |
+| 4 | Grid Matrix | 10s | 4-panel skill ecosystem |
+| 5 | Closing | 5s | THANK YOU fade out |
+
+To generate: copy any prompt into Seedance, render, embed the result with `<video>` tag.

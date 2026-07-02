@@ -1,0 +1,42 @@
+---
+// CardMatrix — Product/Spec Cards 矩阵
+// props:
+//   eyebrow: string   — 小标签
+//   headline: string  — 大标题
+//   cards: { name: string; specs: { k: string; v: string }[] }[]
+//   bgImage?: string
+
+export interface CardSpec { k: string; v: string; }
+export interface CardItem { name: string; specs: CardSpec[]; }
+export interface Props {
+  eyebrow: string;
+  headline: string;
+  cards: CardItem[];
+  bgImage?: string;
+  maxWidth?: string;
+}
+
+const { eyebrow, headline, cards, bgImage, maxWidth = "62%" } = Astro.props;
+---
+
+<section class="slide">
+  {bgImage && <img class="bg bg--right" src={bgImage} alt="" />}
+  <div class="scrim scrim--l"></div>
+  <div class="pad" style={`max-width:${maxWidth};`}>
+    <div class="eyebrow eyebrow--dim">{eyebrow}</div>
+    <div class="headline mt-s">{headline}</div>
+    <div class="cards cards-{Math.min(cards.length, 4)} mt-l">
+      {cards.map((card) => (
+        <div>
+          <div class="card__name">{card.name}</div>
+          {card.specs.map((spec) => (
+            <div class="card__spec">
+              <span class="card__k">{spec.k}</span>
+              <span class="card__v">{spec.v}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
