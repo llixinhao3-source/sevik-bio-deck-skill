@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>李心皓 · AI Agent 开发工程师</title>
+ <style>
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+ html {
+ scroll-behavior: smooth;
+ scroll-snap-type: y mandatory;
+ }
+
+ body {
+ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+ background: #000;
+ color: #fff;
+ overflow-x: hidden;
+ }
+
+ /* ===== 全屏 Section ===== */
+ .section {
+ position: relative;
+ width: 100%;
+ height: 100vh;
+ overflow: hidden;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ scroll-snap-align: start;
+ }
+
+ /* ===== 视频背景 ===== */
+ .bg-video {
+ position: absolute;
+ top: 50%;
+ left: 50%;
+ min-width: 100%;
+ min-height: 100%;
+ width: auto;
+ height: auto;
+ transform: translate(-50%, -50%);
+ object-fit: cover;
+ z-index: 1;
+ }
+
+ /* ===== 遮罩层 ===== */
+ .overlay {
+ position: absolute;
+ top: 0; left: 0;
+ width: 100%; height: 100%;
+ background: rgba(0,0,0,0.25);
+ z-index: 2;
+ }
+
+ .section-dark .overlay {
+ background: rgba(0,0,0,0.5);
+ }
+
+ /* ===== 文字内容 ===== */
+ .content {
+ position: relative;
+ z-index: 3;
+ width: 85%;
+ max-width: 1200px;
+ }
+
+ /* ===== 大标题 ===== */
+ .title {
+ font-size: clamp(2.5rem, 8vw, 6rem);
+ font-weight: 300;
+ letter-spacing: 0.25em;
+ text-transform: uppercase;
+ line-height: 1.1;
+ opacity: 0;
+ transform: translateY(40px);
+ }
+
+ .title-small {
+ font-size: clamp(1.8rem, 5vw, 3.5rem);
+ letter-spacing: 0.15em;
+ }
+
+ /* ===== 副标题/描述 ===== */
+ .subtitle {
+ font-size: clamp(0.9rem, 2vw, 1.3rem);
+ font-weight: 300;
+ letter-spacing: 0.08em;
+ margin-top: 1.5rem;
+ line-height: 1.8;
+ color: rgba(255,255,255,0.85);
+ opacity: 0;
+ transform: translateY(30px);
+ max-width: 600px;
+ }
+
+ /* ===== 分类标签 ===== */
+ .label {
+ font-size: 0.75rem;
+ font-weight: 400;
+ letter-spacing: 0.2em;
+ text-transform: uppercase;
+ color: rgba(255,255,255,0.5);
+ margin-bottom: 1rem;
+ opacity: 0;
+ }
+
+ /* ===== 滚动指示器 ===== */
+ .scroll-hint {
+ position: absolute;
+ bottom: 40px;
+ left: 50%;
+ transform: translateX(-50%);
+ z-index: 3;
+ opacity: 0;
+ animation: fadeIn 1s ease 2s forwards, bounce 2s infinite 3s;
+ }
+
+ .scroll-hint svg {
+ width: 30px;
+ height: 30px;
+ stroke: rgba(255,255,255,0.6);
+ stroke-width: 1.5;
+ fill: none;
+ }
+
+ @keyframes fadeIn {
+ to { opacity: 1; }
+ }
+
+ @keyframes bounce {
+ 0%, 100% { transform: translateX(-50%) translateY(0); }
+ 50% { transform: translateX(-50%) translateY(12px); }
+ }
+
+ /* ===== 数据网格 ===== */
+ .stats-grid {
+ display: grid;
+ grid-template-columns: repeat(2, 1fr);
+ gap: 3rem 4rem;
+ margin-top: 3rem;
+ }
+
+ .stat-item {
+ opacity: 0;
+ transform: translateY(30px);
+ }
+
+ .stat-number {
+ font-size: clamp(3.5rem, 10vw, 7rem);
+ font-weight: 200;
+ line-height: 1;
+ letter-spacing: -0.02em;
+ }
+
+ .stat-label {
+ font-size: 0.9rem;
+ color: rgba(255,255,255,0.6);
+ margin-top: 0.8rem;
+ line-height: 1.6;
+ letter-spacing: 0.02em;
+ }
+
+ /* ===== 技术栈网格 ===== */
+ .tech-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 5rem;
+ margin-top: 3rem;
+ }
+
+ .tech-col h3 {
+ font-size: 1.3rem;
+ font-weight: 400;
+ margin-bottom: 2.5rem;
+ letter-spacing: 0.15em;
+ text-transform: uppercase;
+ opacity: 0;
+ transform: translateY(20px);
+ }
+
+ .tech-item {
+ margin-bottom: 1.8rem;
+ opacity: 0;
+ transform: translateY(20px);
+ }
+
+ .tech-category {
+ font-size: 0.7rem;
+ color: rgba(255,255,255,0.4);
+ text-transform: uppercase;
+ letter-spacing: 0.2em;
+ margin-bottom: 0.4rem;
+ }
+
+ .tech-name {
+ font-size: 1.15rem;
+ font-weight: 300;
+ letter-spacing: 0.02em;
+ }
+
+ /* ===== 工作经验时间线 ===== */
+ .exp-list {
+ margin-top: 3rem;
+ }
+
+ .exp-item {
+ margin-bottom: 2.5rem;
+ opacity: 0;
+ transform: translateY(20px);
+ }
+
+ .exp-date {
+ font-size: 0.75rem;
+ color: rgba(255,255,255,0.4);
+ letter-spacing: 0.15em;
+ margin-bottom: 0.5rem;
+ }
+
+ .exp-title {
+ font-size: 1.4rem;
+ font-weight: 300;
+ letter-spacing: 0.05em;
+ }
+
+ /* ===== 项目元数据 ===== */
+ .project-meta {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 2rem 4rem;
+ margin-top: 2.5rem;
+ }
+
+ .meta-item {
+ opacity: 0;
+ transform: translateY(20px);
+ }
+
+ .meta-label {
+ font-size: 0.7rem;
+ color: rgba(255,255,255,0.4);
+ text-transform: uppercase;
+ letter-spacing: 0.2em;
+ margin-bottom: 0.5rem;
+ }
+
+ .meta-value {
+ font-size: 1rem;
+ font-weight: 300;
+ line-height: 1.6;
+ color: rgba(255,255,255,0.9);
+ }
+
+ /* ===== GSAP 动画类 ===== */
+ .animated {
+ opacity: 1 !important;
+ transform: translateY(0) !important;
+ transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+ }
+
+ /* ===== 响应式 ===== */
+ @media (max-width: 768px) {
+ .stats-grid { grid-template-columns: 1fr; gap: 2rem; }
+ .tech-grid { grid-template-columns: 1fr; gap: 3rem; }
+ .project-meta { grid-template-columns: 1fr; }
+ .content { width: 90%; }
+ }
+ </style>
+</head>
+<body>
+
+ <!-- ====== Section 1: 封面 ====== -->
+ <section class="section" id="hero">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/1.jpg">
+ <source src="video/1.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content" style="text-align: center;">
+ <h1 class="title" data-animate>LIXINHAO</h1>
+ <p class="subtitle" data-animate style="margin: 1.5rem auto 0;">AI Agent 开发工程师 · 全链路自动化构建者</p>
+ </div>
+ <div class="scroll-hint">
+ <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+ </div>
+ </section>
+
+ <!-- ====== Section 2: WHO I AM ====== -->
+ <section class="section" id="whoami">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/2.jpg">
+ <source src="video/2.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <h2 class="title title-small" data-animate>WHO<br>I AM</h2>
+ <p class="subtitle" data-animate>
+ 广东海洋大学寸金学院 大数据专业 2026届 · 专业排名前10%<br><br>
+ 专注 OpenClaw 与 Hermes 双框架的 AI Agent 落地。从全栈开发到多 Agent 编排，从 RPA 自动化到数据可视化——用代码驱动业务效率的质变。
+ </p>
+ </div>
+ </section>
+
+ <!-- ====== Section 3: BY THE NUMBERS ====== -->
+ <section class="section" id="stats">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/3.jpg">
+ <source src="video/3.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <p class="label" data-animate>BY THE NUMBERS</p>
+ <div class="stats-grid">
+ <div class="stat-item" data-animate>
+ <div class="stat-number">14</div>
+ <div class="stat-label">篇技术博客（从硬件到 AI 算法全栈覆盖）</div>
+ </div>
+ <div class="stat-item" data-animate>
+ <div class="stat-number">4+</div>
+ <div class="stat-label">个独立交付项目（电商运营 / AI Video SOP / 个人博客）</div>
+ </div>
+ <div class="stat-item" data-animate>
+ <div class="stat-number">40+</div>
+ <div class="stat-label">个 AI 专家角色，多 Agent 链式编排实战</div>
+ </div>
+ <div class="stat-item" data-animate>
+ <div class="stat-number">7×24</div>
+ <div class="stat-label">自动化系统高可用保障</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ====== Section 4: TECH STACK ====== -->
+ <section class="section" id="tech">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/4.jpg">
+ <source src="video/4.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <p class="label" data-animate>TECH STACK</p>
+ <h2 class="title title-small" data-animate>我会什么</h2>
+ <div class="tech-grid">
+ <div class="tech-col">
+ <h3 data-animate>全栈开发</h3>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">前端</div>
+ <div class="tech-name">Vue2/3, React, Astro</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">后端</div>
+ <div class="tech-name">FastAPI, SpringBoot, Node.js</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">数据库</div>
+ <div class="tech-name">MySQL, PostgreSQL, Redis</div>
+ </div>
+ </div>
+ <div class="tech-col">
+ <h3 data-animate>AI / 智能体</h3>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">框架</div>
+ <div class="tech-name">OpenClaw, Hermes</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">大模型</div>
+ <div class="tech-name">DeepSeek, GPT, MiniMax</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">编排</div>
+ <div class="tech-name">Coze, ComfyUI</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ====== Section 5: 自动化 & 基础设施 ====== -->
+ <section class="section" id="infra">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/5.jpg">
+ <source src="video/5.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <h2 class="title title-small" data-animate>自动化 & 基础设施</h2>
+ <div class="tech-grid">
+ <div class="tech-col">
+ <h3 data-animate>自动化</h3>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">RPA</div>
+ <div class="tech-name">影刀 RPA, Playwright</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">数据</div>
+ <div class="tech-name">Pandas, NumPy, Power BI</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">爬虫</div>
+ <div class="tech-name">Playwright 爬虫, 定时任务</div>
+ </div>
+ </div>
+ <div class="tech-col">
+ <h3 data-animate>基础设施</h3>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">部署</div>
+ <div class="tech-name">Docker, GitHub Actions</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">代理</div>
+ <div class="tech-name">Cloudflare Tunnel</div>
+ </div>
+ <div class="tech-item" data-animate>
+ <div class="tech-category">DevOps</div>
+ <div class="tech-name">systemd, CI/CD</div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ====== Section 6: 工作经验 ====== -->
+ <section class="section" id="experience">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/6.jpg">
+ <source src="video/6.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <h2 class="title title-small" data-animate>工作经验</h2>
+ <div class="exp-list">
+ <div class="exp-item" data-animate>
+ <div class="exp-date">01 · 2026.01 - 2026.05</div>
+ <div class="exp-title">广州市乐百畅厨具 · RPA 开发工程师</div>
+ </div>
+ <div class="exp-item" data-animate>
+ <div class="exp-date">02 · 2025.03 - 2026.01</div>
+ <div class="exp-title">上海织画信息科技 · Python 开发</div>
+ </div>
+ <div class="exp-item" data-animate>
+ <div class="exp-date">03 · 2023.06 - 2024.01</div>
+ <div class="exp-title">广东益丰源实业 · 销售实习生</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ====== Section 7: 项目 01 ====== -->
+ <section class="section" id="project1">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/7.jpg">
+ <source src="video/7.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <p class="label" data-animate>PROJECT 01</p>
+ <h2 class="title title-small" data-animate>电商运营自动化平台</h2>
+ <p class="subtitle" data-animate>
+ 基于 OpenClaw 多 Agent 编排，实现选品→生图→文案→上架全流程无人自动化。影刀 RPA 接管发布层，大幅降低运营人力成本。
+ </p>
+ <div class="project-meta">
+ <div class="meta-item" data-animate>
+ <div class="meta-label">技术栈</div>
+ <div class="meta-value">Playwright 爬虫 · GPT-Image 生图 · Node.js 调度</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- ====== Section 8: 项目 02 ====== -->
+ <section class="section section-dark" id="project2">
+ <video class="bg-video" autoplay muted loop playsinline poster="video/8.jpg">
+ <source src="video/8.mp4" type="video/mp4">
+ </video>
+ <div class="overlay"></div>
+ <div class="content">
+ <p class="label" data-animate>PROJECT 02</p>
+ <h2 class="title title-small" data-animate>AI VIDEO SOP</h2>
+ <p class="subtitle" data-animate>短视频智能运营系统</p>
+ <div class="project-meta">
+ <div class="meta-item" data-animate>
+ <div class="meta-label">架构</div>
+ <div class="meta-value">React 18 + FastAPI + DeepSeek — 7 步 SOP 流水线</div>
+ </div>
+ <div class="meta-item" data-animate>
+ <div class="meta-label">AI 专家链</div>
+ <div class="meta-value">40+ 专家角色，链式编排调用，结果迭代优化</div>
+ </div>
+ <div class="meta-item" data-animate>
+ <div class="meta-label">归档</div>
+ <div class="meta-value">飞书多维表格 + Obsidian 本地库自动归档</div>
+ </div>
+ <div class="meta-item" data-animate>
+ <div class="meta-label">部署</div>
+ <div class="meta-value">GitHub Pages + 阿里云 ECS + Cloudflare Tunnel</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- GSAP -->
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+ <script>
+ gsap.registerPlugin(ScrollTrigger);
+
+ // 为每个 section 中的 data-animate 元素添加滚动触发动画
+ document.querySelectorAll('.section').forEach((section) => {
+ const elements = section.querySelectorAll('[data-animate]');
+
+ elements.forEach((el, i) => {
+ gsap.fromTo(el,
+ { opacity: 0, y: 35 },
+ {
+ opacity: 1,
+ y: 0,
+ duration: 0.9,
+ delay: i * 0.12,
+ ease: "power3.out",
+ scrollTrigger: {
+ trigger: section,
+ start: "top 55%",
+ toggleActions: "play none none reverse"
+ }
+ }
+ );
+ });
+ });
+
+ // 视频懒加载：进入视口才播放，离开暂停
+ const videos = document.querySelectorAll('.bg-video');
+ const videoObserver = new IntersectionObserver((entries) => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ entry.target.play();
+ } else {
+ entry.target.pause();
+ }
+ });
+ }, { threshold: 0.1 });
+
+ videos.forEach(v => {
+ v.pause(); // 初始暂停
+ videoObserver.observe(v);
+ });
+ </script>
+
+</body>
+</html>
